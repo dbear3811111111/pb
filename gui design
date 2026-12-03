@@ -216,7 +216,7 @@ local BRAND = {
     Off = rgb(54, 50, 51),
     Text = rgb(255, 248, 240),
     Sub = rgb(155, 146, 143),
-    Accent = rgb(194, 50, 107),
+    Accent = rgb(75, 255, 105),
     Disabled = rgb(94, 87, 88),
 }
 
@@ -269,7 +269,7 @@ local default: Preset = {
     Accent = BRAND.Accent,
     Disabled = BRAND.Disabled,
     Light = LIGHT,
-    Rim = { rgb(142, 28, 68), rgb(255, 112, 154) },
+    Rim = { rgb(45, 220, 85), rgb(175, 255, 190) },
 }
 ;(default :: any).Pure = true
 ;(default :: any).Base = true
@@ -368,12 +368,12 @@ default.Off = rgb(70, 66, 67)
 default.Accent = rgb(142, 28, 68)
 default.Sub = rgb(168, 161, 159)
 default.Disabled = rgb(124, 118, 119)
-default.Sky = rgb(81, 24, 44)
-default.Cycle = { BRAND.Main, rgb(68, 65, 66), rgb(26, 25, 25), rgb(112, 27, 57), rgb(22, 22, 22), rgb(84, 80, 81) }
+default.Sky = rgb(15, 75, 30)
+default.Cycle = { BRAND.Main, rgb(34, 54, 39), rgb(12, 18, 14), rgb(25, 105, 45), rgb(10, 16, 12), rgb(42, 82, 50) }
 default.Motion = { Rate = 0.022, Swing = 0.06, SwingSpeed = 0.08, Bend = 0.045, BendSpeed = 0.24, Freq = 0.5, Glow = 0.04, Scale = 0.7 }
-default.Rim = { rgb(142, 28, 68), BRAND.Text }
+default.Rim = { rgb(45, 220, 85), BRAND.Text }
 default.Grad = "cols"
-default.Fx = "rose"
+default.Fx = "orbs"
 default.Glass = 0.5
 default.Buttons = 0.7
 
@@ -19101,7 +19101,7 @@ local function normalizeOptions(options: Map): Options
         FarmMode = if type(options.FarmMode) == "function" then options.FarmMode else nil,
         Discord = if type(options.Discord) == "string" and options.Discord ~= "" then options.Discord else nil,
         FirstRunInvite = options.FirstRunInvite == true,
-        Logo = if type(options.Logo) == "string" then { Url = options.Logo } else options.Logo,
+        Logo = if type(options.Logo) == "string" then { Url = options.Logo } elseif options.Logo ~= nil then options.Logo else { Url = "https://assetdelivery.roblox.com/v1/asset/?id=116942546172289" },
         ForceTheme = if type(options.ForceTheme) == "string" then options.ForceTheme else nil,
         QuietBinds = options.QuietBinds == true,
     }
@@ -20107,3 +20107,4 @@ end
 return Window
 end
 return import("lib")
+
